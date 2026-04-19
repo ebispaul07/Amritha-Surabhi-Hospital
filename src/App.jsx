@@ -7,6 +7,7 @@ import WhyChooseUs from './components/WhyChooseUs';
 import Testimonials from './components/Testimonials';
 import BookingForm from './components/BookingForm';
 import Gallery from './components/Gallery';
+import VideoGallery from './components/VideoGallery';
 import LocationContact from './components/LocationContact';
 import FloatingActions from './components/FloatingActions';
 import Footer from './components/Footer';
@@ -22,6 +23,7 @@ function App() {
         <WhyChooseUs />
         <Testimonials />
         <Gallery />
+        <VideoGallery />
         <BookingForm />
         <LocationContact />
       </main>

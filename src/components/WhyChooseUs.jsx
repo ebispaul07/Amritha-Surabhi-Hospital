@@ -34,7 +34,7 @@ const WhyChooseUs = () => {
   return (
     <section className="py-24 relative overflow-hidden bg-primary w-full">
       {/* Background Image Overlay */}
-      <div 
+      <div
         className="absolute inset-0 z-0 bg-cover bg-fixed bg-center bg-no-repeat opacity-20 mix-blend-luminosity"
         style={{
           backgroundImage: `url('https://images.unsplash.com/photo-1545205597-3d9d02c29597?auto=format&fit=crop&q=80')`,
@@ -43,8 +43,8 @@ const WhyChooseUs = () => {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="flex flex-col lg:flex-row gap-16 items-center">
-          
-          <motion.div 
+
+          <motion.div
             initial={{ opacity: 0, x: -50 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-100px" }}
@@ -67,7 +67,7 @@ const WhyChooseUs = () => {
           </motion.div>
 
           {/* Grid of Advantages */}
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, x: 50 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-100px" }}

@@ -13,11 +13,27 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
+    /* exact height of sticky nav */
     font-family: var(--font-body);
     color: var(--color-text-color);
   }
-  
-  h1, h2, h3, h4, h5, h6 {
+
+  /* Prevent horizontal overflow issues */
+  html,
+  body {
+    overflow-x: hidden;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     font-family: var(--font-heading);
   }
 }

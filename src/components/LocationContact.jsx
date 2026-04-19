@@ -1,4 +1,5 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import { MapPin, Phone, Clock, Mail } from 'lucide-react';
 
 const LocationContact = () => {
@@ -42,9 +43,13 @@ const LocationContact = () => {
                 </div>
                 <div>
                   <h4 className="font-bold text-lg mb-1 font-heading">Call Us</h4>
-                  <a href="tel:09442707317" className="text-white/80 hover:text-accent transition-colors block text-xl">
+                  <motion.a 
+                    href="tel:09442707317" 
+                    whileTap={{ scale: 0.95 }}
+                    className="text-white/80 hover:text-accent transition-colors block text-xl"
+                  >
                     094427 07317
-                  </a>
+                  </motion.a>
                 </div>
               </div>
 

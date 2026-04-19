@@ -5,20 +5,56 @@ import { Star, Quote } from 'lucide-react';
 const testimonials = [
   {
     id: 1,
-    name: 'Lakshmi N.',
-    review: 'Doctors listen patiently and provide the best treatment. My knee pain has significantly reduced after just a few weeks of therapy.',
+    name: 'Sruthi Santhosh',
+    review: 'I had a truly wonderful experience at this Ayurveda hospital. From the moment I arrived, I was welcomed with warmth and care. The doctors are highly knowledgeable and take time to listen patiently before suggesting treatments.',
     rating: 5,
   },
   {
     id: 2,
-    name: 'Rajendran M.',
-    review: 'Feels like home, very caring staff. The environment itself is half the cure, so peaceful and well maintained. Highly recommend!',
+    name: 'Ricky Ramiro',
+    review: 'Good experience, very friendly staff. The treatment made me feel very comfortable, like home. Good treatment and medicine. Now I\'m perfectly alright, thank you all ❤️',
     rating: 5,
   },
   {
     id: 3,
-    name: 'Anitha S.',
-    review: 'Peaceful atmosphere and excellent care. The Ayurvedic detox treatment gave me my energy back. A truly transformative experience.',
+    name: 'Anjitha Akhil',
+    review: 'Good hospitality, dedicated and very informative doctors, wonderful experience and peaceful atmosphere. Really hardworking staff. Highly recommended this hospital.',
+    rating: 5,
+  },
+  {
+    id: 4,
+    name: 'Toxey',
+    review: 'The best compliment for a hospital highlights their care, expertise, and positive patient experience, with staff professionalism, kindness, and communication.',
+    rating: 5,
+  },
+  {
+    id: 5,
+    name: 'Koki Durga',
+    review: 'Good hospital environment, caring staff, excellent guidance from Dr. Saritha. Charges are also not too high compared to other hospitals.',
+    rating: 5,
+  },
+  {
+    id: 6,
+    name: 'Hailson Peliyas',
+    review: 'Great experience with 5 days rejuvenating treatment like Abhyangam, Ilakkizhi, and steam bath. Very relaxing and energizing. Financially effective with room facility and minimal food cost.',
+    rating: 5,
+  },
+  {
+    id: 7,
+    name: 'Victoria Rebello',
+    review: 'I had a good experience with Dr. Saritha. Still undergoing treatment. Thank you Amrtha Surabhi.',
+    rating: 5,
+  },
+  {
+    id: 8,
+    name: 'Jino & Hejo',
+    review: 'Good hospitality, doctors give good treatment. Peaceful atmosphere.',
+    rating: 5,
+  },
+  {
+    id: 9,
+    name: 'Prabin Francis',
+    review: 'Best hospital with natural treatment methods. Very caring staff and good doctor consultation 👍😊',
     rating: 5,
   },
 ];
@@ -36,31 +72,31 @@ const Testimonials = () => {
   return (
     <section id="testimonials" className="py-24 bg-primary text-white relative overflow-hidden">
       {/* Texture Background */}
-      <div 
+      <div
         className="absolute inset-0 z-0 bg-cover bg-center bg-fixed opacity-10 mix-blend-overlay"
         style={{
           backgroundImage: `url('https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&q=80')`,
         }}
       ></div>
-      
+
       {/* Decorative Glow */}
       <div className="absolute top-0 right-0 w-96 h-96 opacity-20 blur-[100px] rounded-full bg-accent pointer-events-none"></div>
       <div className="absolute bottom-0 left-0 w-96 h-96 opacity-20 blur-[100px] rounded-full bg-white pointer-events-none"></div>
-      
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
         <div className="flex items-center justify-center gap-2 mb-4">
           <span className="h-[2px] w-8 bg-accent inline-block"></span>
           <span className="uppercase text-accent font-bold tracking-widest text-sm">Patient Stories</span>
           <span className="h-[2px] w-8 bg-accent inline-block"></span>
         </div>
-        
+
         <h2 className="text-4xl md:text-5xl font-heading font-bold mb-16 leading-tight">
           What Our Patients Say
         </h2>
 
         <div className="max-w-3xl mx-auto relative min-h-[300px] flex items-center justify-center">
           <Quote className="absolute top-0 left-1/2 -translate-x-1/2 text-white/5 w-40 h-40" />
-          
+
           <AnimatePresence mode="wait">
             <motion.div
               key={current}
@@ -91,8 +127,9 @@ const Testimonials = () => {
         {/* Carousel Indicators */}
         <div className="flex justify-center mt-12 gap-3 relative z-20">
           {testimonials.map((_, index) => (
-            <button
+            <motion.button
               key={index}
+              whileTap={{ scale: 0.8 }}
               onClick={() => setCurrent(index)}
               className={`h-2 rounded-full transition-all duration-300 ${current === index ? 'w-10 bg-accent' : 'w-3 bg-white/30 hover:bg-white/50'}`}
               aria-label={`Go to testimonial ${index + 1}`}

@@ -1,30 +1,37 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 
+import img1 from '../assets/gallery/gate.jpg';
+import img2 from '../assets/gallery/staff.jpg';
+import img3 from '../assets/gallery/wound-care.jpg';
+import img4 from '../assets/gallery/lab-clinical.jpg';
+import img5 from '../assets/gallery/ward.jpg';
+import img6 from '../assets/gallery/herbs.jpg';
+
 const images = [
   {
-    url: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=600&q=80',
-    title: 'Peaceful Environment',
+    url: img1,
+    title: 'Hospital Entrance',
   },
   {
-    url: 'https://images.unsplash.com/photo-1545205597-3d9d02c29597?auto=format&fit=crop&w=600&q=80',
-    title: 'Natural Healing',
+    url: img2,
+    title: 'Our Dedicated Medical Team',
   },
   {
-    url: 'https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=600&q=80', // Spa room
-    title: 'Consultation Rooms',
+    url: img3,
+    title: 'Specialized Ayurvedic Treatments',
   },
   {
-    url: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=600&q=80', // Essential oils
-    title: 'Herbal Preparations',
+    url: img4,
+    title: 'Advanced Clinical Laboratory',
   },
   {
-    url: 'https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=600&q=80', // Healing stones/spa
-    title: 'Treatment Rooms',
+    url: img5,
+    title: 'Compassionate Patient Care',
   },
   {
-    url: 'https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&w=600&q=80', // Lotus/nature
-    title: 'Authentic Care',
+    url: img6,
+    title: 'Authentic Ayurvedic Medicines',
   },
 ];
 
@@ -61,26 +68,28 @@ const Gallery = () => {
           </p>
         </div>
 
-        <motion.div 
+        <motion.div
           variants={staggerContainer}
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, margin: "-100px" }}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6"
         >
           {images.map((img, index) => (
-            <motion.div 
+            <motion.div
               key={index}
               variants={itemAnim}
-              className="group relative overflow-hidden rounded-2xl aspect-[4/3] shadow-md hover:shadow-2xl transition-all duration-300"
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              className="group relative overflow-hidden rounded-2xl aspect-[4/3] shadow-md transition-all duration-300 cursor-pointer"
             >
-              <img 
-                src={img.url} 
-                alt={img.title} 
+              <img
+                src={img.url}
+                alt={img.title}
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
-                <h3 className="text-white font-heading text-xl md:text-2xl font-bold p-6 translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+              <div className="absolute inset-0 bg-gradient-to-t from-primary/95 via-primary/30 to-transparent lg:opacity-0 lg:group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+                <h3 className="text-white font-heading text-lg md:text-xl lg:text-2xl font-bold p-5 sm:p-6 lg:translate-y-4 lg:group-hover:translate-y-0 transition-transform duration-300">
                   {img.title}
                 </h3>
               </div>

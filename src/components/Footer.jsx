@@ -1,4 +1,5 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import { MapPin, Phone, Mail, Clock } from 'lucide-react';
 import { FaFacebook, FaInstagram, FaTwitter } from 'react-icons/fa';
 
@@ -18,15 +19,21 @@ const Footer = () => {
               We provide authentic Ayurveda and Siddha treatments with deeply personalized care in a peaceful, homely environment.
             </p>
             <div className="flex gap-4">
-              <a href="#" className="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center hover:bg-accent hover:text-primary transition-all shadow-md">
-                <FaFacebook size={18} />
-              </a>
-              <a href="#" className="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center hover:bg-accent hover:text-primary transition-all shadow-md">
-                <FaInstagram size={18} />
-              </a>
-              <a href="#" className="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center hover:bg-accent hover:text-primary transition-all shadow-md">
-                <FaTwitter size={18} />
-              </a>
+              {[
+                { icon: <FaFacebook size={18} />, href: '#' },
+                { icon: <FaInstagram size={18} />, href: '#' },
+                { icon: <FaTwitter size={18} />, href: '#' }
+              ].map((social, idx) => (
+                <motion.a 
+                  key={idx}
+                  href={social.href} 
+                  whileHover={{ y: -3, backgroundColor: '#C9A96E', color: '#1F5D4E' }}
+                  whileTap={{ scale: 0.9 }}
+                  className="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center transition-all shadow-md"
+                >
+                  {social.icon}
+                </motion.a>
+              ))}
             </div>
           </div>
 
@@ -67,9 +74,14 @@ const Footer = () => {
             <Clock className="w-12 h-12 text-accent mb-4" />
             <h3 className="font-heading font-bold text-2xl text-white mb-2">24/7 Care</h3>
             <p className="text-sm text-secondary/70 font-light mb-6">Our doctors are always available to handle your health emergencies.</p>
-            <a href="#booking" className="w-full bg-accent text-primary py-3 rounded-lg font-bold text-sm uppercase tracking-wider hover:bg-white transition-colors shadow-lg shadow-accent/20">
+            <motion.a 
+              href="#booking" 
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              className="w-full bg-accent text-primary py-3 rounded-lg font-bold text-sm uppercase tracking-wider hover:bg-white transition-colors shadow-lg shadow-accent/20 flex items-center justify-center"
+            >
               Book Now
-            </a>
+            </motion.a>
           </div>
 
         </div>
