@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Play, X } from 'lucide-react';
 import { FaYoutube } from 'react-icons/fa';
+import useTouchHover from '../hooks/useTouchHover';
 
 const videos = [
   {
@@ -41,6 +42,68 @@ const videos = [
     thumbnail: 'https://img.youtube.com/vi/vUu1EgpyDCU/maxresdefault.jpg',
   }
 ];
+
+// Individual video card with pointer-event hover for touch support
+const VideoCard = ({ video, index, onPlay }) => {
+  const { isHovered, hoverProps } = useTouchHover();
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, scale: 0.9, x: 50 }}
+      whileInView={{ opacity: 1, scale: 1, x: 0 }}
+      viewport={{ once: true }}
+      transition={{ delay: index * 0.1 }}
+      animate={isHovered ? { y: -10 } : { y: 0 }}
+      whileTap={{ scale: 0.98 }}
+      onClick={() => onPlay(video)}
+      {...hoverProps}
+      className="flex-shrink-0 w-[280px] sm:w-[320px] md:w-[380px] lg:w-[420px] snap-center cursor-pointer"
+    >
+      <div className="relative aspect-video rounded-3xl overflow-hidden shadow-2xl border border-white/10 mb-6">
+        <img
+          src={video.thumbnail}
+          alt={video.title}
+          className="w-full h-full object-cover transition-transform duration-700"
+          style={{ transform: isHovered ? 'scale(1.1)' : 'scale(1)' }}
+        />
+        <div
+          className="absolute inset-0 transition-colors duration-500"
+          style={{ backgroundColor: isHovered ? 'rgba(0,0,0,0.2)' : 'rgba(0,0,0,0.4)' }}
+        />
+
+        {/* Play Button Overlay */}
+        <div className="absolute inset-0 flex items-center justify-center">
+          <motion.div
+            animate={{ scale: isHovered ? 1.25 : 1 }}
+            transition={{ type: 'spring', stiffness: 300, damping: 20 }}
+            className="w-16 h-16 bg-accent text-primary rounded-full flex items-center justify-center shadow-lg shadow-accent/20"
+          >
+            <Play fill="currentColor" size={24} className="ml-1" />
+          </motion.div>
+        </div>
+
+        <div className="absolute top-4 left-4">
+          <span className="bg-primary/80 backdrop-blur-md text-white text-[10px] font-bold uppercase tracking-widest py-1.5 px-3 rounded-full border border-white/10">
+            Educational
+          </span>
+        </div>
+      </div>
+
+      <div className="px-2">
+        <h3
+          className="text-lg md:text-xl font-heading font-bold mb-2 line-clamp-2 leading-snug transition-colors duration-300"
+          style={{ color: isHovered ? 'var(--color-accent, #C9A84C)' : '#fff' }}
+        >
+          {video.title}
+        </h3>
+        <div className="flex items-center gap-2 text-white/50 text-xs sm:text-sm">
+          <span className="w-6 h-[1px] bg-accent/50"></span>
+          <span>{video.author}</span>
+        </div>
+      </div>
+    </motion.div>
+  );
+};
 
 const VideoGallery = () => {
   const [selectedVideo, setSelectedVideo] = useState(null);
@@ -98,59 +161,18 @@ const VideoGallery = () => {
         </div>
 
         {/* Video Horizontal Scroller */}
-        <div className="relative group/scroller">
+        <div className="relative">
           <motion.div
-            className="flex gap-4 sm:gap-6 overflow-x-auto pb-12 pt-4 snap-x snap-mandatory scrollbar-hide no-scrollbar px-2"
+            className="flex gap-4 sm:gap-6 overflow-x-auto pb-12 pt-4 snap-x snap-mandatory no-scrollbar px-2"
             style={{ msOverflowStyle: 'none', scrollbarWidth: 'none' }}
           >
             {videos.map((video, index) => (
-              <motion.div
+              <VideoCard
                 key={video.id}
-                initial={{ opacity: 0, scale: 0.9, x: 50 }}
-                whileInView={{ opacity: 1, scale: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                whileHover={{ y: -10 }}
-                whileTap={{ scale: 0.98 }}
-                onClick={() => openVideo(video)}
-                className="flex-shrink-0 w-[280px] sm:w-[320px] md:w-[380px] lg:w-[420px] snap-center cursor-pointer group"
-              >
-                <div className="relative aspect-video rounded-3xl overflow-hidden shadow-2xl border border-white/10 mb-6">
-                  <img
-                    src={video.thumbnail}
-                    alt={video.title}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                  />
-                  <div className="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors duration-500"></div>
-
-                  {/* Play Button Overlay */}
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <motion.div
-                      whileHover={{ scale: 1.2 }}
-                      whileTap={{ scale: 0.9 }}
-                      className="w-16 h-16 bg-accent text-primary rounded-full flex items-center justify-center transform transition-all duration-500 group-hover:scale-125 shadow-lg shadow-accent/20"
-                    >
-                      <Play fill="currentColor" size={24} className="ml-1" />
-                    </motion.div>
-                  </div>
-
-                  <div className="absolute top-4 left-4">
-                    <span className="bg-primary/80 backdrop-blur-md text-white text-[10px] font-bold uppercase tracking-widest py-1.5 px-3 rounded-full border border-white/10">
-                      Educational
-                    </span>
-                  </div>
-                </div>
-
-                <div className="px-2">
-                  <h3 className="text-lg md:text-xl font-heading font-bold mb-2 line-clamp-2 leading-snug group-hover:text-accent transition-colors">
-                    {video.title}
-                  </h3>
-                  <div className="flex items-center gap-2 text-white/50 text-xs sm:text-sm">
-                    <span className="w-6 h-[1px] bg-accent/50"></span>
-                    <span>{video.author}</span>
-                  </div>
-                </div>
-              </motion.div>
+                video={video}
+                index={index}
+                onPlay={openVideo}
+              />
             ))}
           </motion.div>
         </div>

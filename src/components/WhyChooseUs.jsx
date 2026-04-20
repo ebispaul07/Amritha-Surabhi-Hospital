@@ -1,34 +1,83 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { UserCheck, Home, Leaf, HeartHandshake, Clock } from 'lucide-react';
+import useTouchHover from '../hooks/useTouchHover';
 
 const reasons = [
   {
     title: 'Experienced Doctors',
     description: 'Expert practitioners with decades of deep traditional knowledge.',
-    icon: <UserCheck className="w-10 h-10 text-primary group-hover:text-accent transition-colors" />,
+    icon: UserCheck,
   },
   {
     title: 'Homely Atmosphere',
     description: 'A comforting environment that feels like home, promoting faster recovery.',
-    icon: <Home className="w-10 h-10 text-primary group-hover:text-accent transition-colors" />,
+    icon: Home,
   },
   {
     title: 'Natural Treatments',
     description: '100% natural and side-effect-free Ayurvedic & Siddha therapies.',
-    icon: <Leaf className="w-10 h-10 text-primary group-hover:text-accent transition-colors" />,
+    icon: Leaf,
   },
   {
     title: 'Personalized Care',
     description: 'Individual attention focused on root causes rather than symptoms.',
-    icon: <HeartHandshake className="w-10 h-10 text-primary group-hover:text-accent transition-colors" />,
+    icon: HeartHandshake,
   },
   {
     title: '24/7 Availability',
     description: 'Round-the-clock doctor availability and emergency care support.',
-    icon: <Clock className="w-10 h-10 text-primary group-hover:text-accent transition-colors" />,
+    icon: Clock,
   },
 ];
+
+// Individual card with pointer-event hover for touch support
+const ReasonCard = ({ reason }) => {
+  const { isHovered, hoverProps } = useTouchHover();
+  const IconComponent = reason.icon;
+
+  return (
+    <div
+      {...hoverProps}
+      className="p-6 rounded-2xl border transition-all duration-300 shadow-lg cursor-default"
+      style={{
+        backgroundColor: isHovered ? '#fff' : 'rgba(255,255,255,0.05)',
+        borderColor: isHovered ? 'transparent' : 'rgba(255,255,255,0.1)',
+        transform: isHovered ? 'translateY(-4px)' : 'translateY(0)',
+        backdropFilter: isHovered ? 'none' : 'blur(4px)',
+      }}
+    >
+      <div
+        className="flex-shrink-0 mb-4 w-16 h-16 rounded-xl flex items-center justify-center transition-colors duration-300"
+        style={{
+          backgroundColor: isHovered ? 'var(--color-secondary, #f0f9f6)' : 'rgba(255,255,255,0.2)',
+          borderColor: isHovered ? 'transparent' : 'rgba(255,255,255,0.1)',
+          borderWidth: '1px',
+          borderStyle: 'solid',
+        }}
+      >
+        <IconComponent
+          className="w-10 h-10 transition-colors duration-300"
+          style={{ color: isHovered ? 'var(--color-accent, #C9A84C)' : 'var(--color-primary, #1F5D4E)' }}
+        />
+      </div>
+      <div>
+        <h3
+          className="text-xl font-heading font-bold mb-2 transition-colors duration-300"
+          style={{ color: isHovered ? 'var(--color-primary, #1F5D4E)' : '#fff' }}
+        >
+          {reason.title}
+        </h3>
+        <p
+          className="leading-relaxed text-sm transition-colors duration-300"
+          style={{ color: isHovered ? '#4b5563' : 'rgba(240,249,246,0.7)' }}
+        >
+          {reason.description}
+        </p>
+      </div>
+    </div>
+  );
+};
 
 const WhyChooseUs = () => {
   return (
@@ -75,19 +124,7 @@ const WhyChooseUs = () => {
             className="w-full lg:w-2/3 grid grid-cols-1 sm:grid-cols-2 gap-6"
           >
             {reasons.map((reason, index) => (
-              <div key={index} className="group bg-white/5 backdrop-blur-sm p-6 rounded-2xl border border-white/10 hover:bg-white hover:-translate-y-1 transition-all duration-300 shadow-lg">
-                <div className="flex-shrink-0 mb-4 bg-white/20 group-hover:bg-secondary w-16 h-16 rounded-xl flex items-center justify-center border border-white/10 group-hover:border-transparent transition-colors">
-                  {reason.icon}
-                </div>
-                <div>
-                  <h3 className="text-xl font-heading font-bold text-white group-hover:text-primary mb-2 transition-colors">
-                    {reason.title}
-                  </h3>
-                  <p className="text-secondary/70 group-hover:text-gray-600 leading-relaxed text-sm transition-colors">
-                    {reason.description}
-                  </p>
-                </div>
-              </div>
+              <ReasonCard key={index} reason={reason} />
             ))}
           </motion.div>
 

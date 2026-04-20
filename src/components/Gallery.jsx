@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import useTouchHover from '../hooks/useTouchHover';
 
 import img1 from '../assets/gallery/gate.jpg';
 import img2 from '../assets/gallery/staff.jpg';
@@ -9,45 +10,60 @@ import img5 from '../assets/gallery/ward.jpg';
 import img6 from '../assets/gallery/herbs.jpg';
 
 const images = [
-  {
-    url: img1,
-    title: 'Hospital Entrance',
-  },
-  {
-    url: img2,
-    title: 'Our Dedicated Medical Team',
-  },
-  {
-    url: img3,
-    title: 'Specialized Ayurvedic Treatments',
-  },
-  {
-    url: img4,
-    title: 'Advanced Clinical Laboratory',
-  },
-  {
-    url: img5,
-    title: 'Compassionate Patient Care',
-  },
-  {
-    url: img6,
-    title: 'Authentic Ayurvedic Medicines',
-  },
+  { url: img1, title: 'Hospital Entrance' },
+  { url: img2, title: 'Our Dedicated Medical Team' },
+  { url: img3, title: 'Specialized Ayurvedic Treatments' },
+  { url: img4, title: 'Advanced Clinical Laboratory' },
+  { url: img5, title: 'Compassionate Patient Care' },
+  { url: img6, title: 'Authentic Ayurvedic Medicines' },
 ];
 
 const staggerContainer = {
   hidden: { opacity: 0 },
   show: {
     opacity: 1,
-    transition: {
-      staggerChildren: 0.1
-    }
+    transition: { staggerChildren: 0.1 }
   }
 };
 
 const itemAnim = {
   hidden: { opacity: 0, scale: 0.9 },
   show: { opacity: 1, scale: 1, transition: { duration: 0.5 } }
+};
+
+// Individual gallery card with pointer-event hover
+const GalleryCard = ({ img }) => {
+  const { isHovered, hoverProps } = useTouchHover();
+
+  return (
+    <motion.div
+      variants={itemAnim}
+      animate={isHovered ? { scale: 1.02 } : { scale: 1 }}
+      whileTap={{ scale: 0.98 }}
+      transition={{ type: 'spring', stiffness: 300, damping: 20 }}
+      {...hoverProps}
+      className="relative overflow-hidden rounded-2xl aspect-[4/3] shadow-md cursor-pointer"
+    >
+      <img
+        src={img.url}
+        alt={img.title}
+        className="w-full h-full object-cover transition-transform duration-700"
+        style={{ transform: isHovered ? 'scale(1.1)' : 'scale(1)' }}
+      />
+      {/* Overlay — always visible on mobile, animates on hover */}
+      <div
+        className="absolute inset-0 bg-gradient-to-t from-primary/95 via-primary/30 to-transparent flex items-end transition-opacity duration-300"
+        style={{ opacity: isHovered ? 1 : 0 }}
+      >
+        <h3
+          className="text-white font-heading text-lg md:text-xl lg:text-2xl font-bold p-5 sm:p-6 transition-transform duration-300"
+          style={{ transform: isHovered ? 'translateY(0)' : 'translateY(16px)' }}
+        >
+          {img.title}
+        </h3>
+      </div>
+    </motion.div>
+  );
 };
 
 const Gallery = () => {
@@ -76,24 +92,7 @@ const Gallery = () => {
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6"
         >
           {images.map((img, index) => (
-            <motion.div
-              key={index}
-              variants={itemAnim}
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              className="group relative overflow-hidden rounded-2xl aspect-[4/3] shadow-md transition-all duration-300 cursor-pointer"
-            >
-              <img
-                src={img.url}
-                alt={img.title}
-                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-primary/95 via-primary/30 to-transparent lg:opacity-0 lg:group-hover:opacity-100 transition-opacity duration-300 flex items-end">
-                <h3 className="text-white font-heading text-lg md:text-xl lg:text-2xl font-bold p-5 sm:p-6 lg:translate-y-4 lg:group-hover:translate-y-0 transition-transform duration-300">
-                  {img.title}
-                </h3>
-              </div>
-            </motion.div>
+            <GalleryCard key={index} img={img} />
           ))}
         </motion.div>
       </div>

@@ -1,65 +1,74 @@
 import React from 'react';
 import { Phone, MessageCircle, CalendarClock } from 'lucide-react';
 import { motion } from 'framer-motion';
+import useTouchHover from '../hooks/useTouchHover';
+
+const springTransition = { type: 'spring', stiffness: 400, damping: 17 };
+
+// Floating button with tooltip that works on both hover and touch
+const FloatBtn = ({ href, target, rel, ariaLabel, bgClass, delay, children, tooltip }) => {
+  const { isHovered, hoverProps } = useTouchHover();
+
+  return (
+    <motion.a
+      href={href}
+      target={target}
+      rel={rel}
+      initial={{ scale: 0 }}
+      animate={{ scale: 1 }}
+      whileHover={{ scale: 1.1 }}
+      whileTap={{ scale: 0.9 }}
+      transition={{ ...springTransition, delay }}
+      {...hoverProps}
+      className={`w-10 h-10 md:w-14 md:h-14 ${bgClass} text-white rounded-full flex items-center justify-center shadow-lg border-2 border-white/20 relative`}
+      aria-label={ariaLabel}
+    >
+      {children}
+      {/* Tooltip — visible on hover for all devices */}
+      <span
+        className="absolute right-full mr-4 bg-gray-900 text-white text-sm font-medium px-3 py-1 rounded whitespace-nowrap pointer-events-none shadow-xl border border-white/10 transition-all duration-200"
+        style={{ opacity: isHovered ? 1 : 0, transform: isHovered ? 'translateX(0)' : 'translateX(6px)' }}
+      >
+        {tooltip}
+      </span>
+    </motion.a>
+  );
+};
 
 const FloatingActions = () => {
   return (
     <div className="fixed bottom-6 right-6 z-50 flex flex-col gap-3">
-      {/* Call Button */}
-      <motion.a
+      <FloatBtn
         href="tel:09442707317"
-        initial={{ scale: 0 }}
-        animate={{ scale: 1 }}
-        whileHover={{ scale: 1.1 }}
-        whileTap={{ scale: 0.9 }}
-        transition={{ type: "spring", stiffness: 400, damping: 17 }}
-        className="w-10 h-10 md:w-14 md:h-14 bg-primary text-white rounded-full flex items-center justify-center shadow-lg border-2 border-white/20 relative group"
-        aria-label="Call Now"
+        ariaLabel="Call Now"
+        bgClass="bg-primary"
+        delay={0}
+        tooltip="Call Us"
       >
         <Phone size={22} className="md:w-6 md:h-6" />
-        {/* Tooltip (Desktop Only) */}
-        <span className="hidden lg:block absolute right-full mr-4 bg-gray-900 text-white text-sm font-medium px-3 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none shadow-xl border border-white/10">
-          Call Us
-        </span>
-      </motion.a>
+      </FloatBtn>
 
-      {/* WhatsApp Button */}
-      <motion.a
+      <FloatBtn
         href="https://wa.me/919442707317"
         target="_blank"
         rel="noreferrer"
-        initial={{ scale: 0 }}
-        animate={{ scale: 1 }}
-        transition={{ delay: 0.1 }}
-        whileHover={{ scale: 1.1 }}
-        whileTap={{ scale: 0.9 }}
-        transition={{ type: "spring", stiffness: 400, damping: 17 }}
-        className="w-10 h-10 md:w-14 md:h-14 bg-[#25D366] text-white rounded-full flex items-center justify-center shadow-lg border-2 border-white/20 relative group"
-        aria-label="Chat on WhatsApp"
+        ariaLabel="Chat on WhatsApp"
+        bgClass="bg-[#25D366]"
+        delay={0.1}
+        tooltip="WhatsApp Chat"
       >
         <MessageCircle size={22} className="md:w-6 md:h-6" />
-        <span className="hidden lg:block absolute right-full mr-4 bg-gray-900 text-white text-sm font-medium px-3 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none shadow-xl border border-white/10">
-          WhatsApp Chat
-        </span>
-      </motion.a>
+      </FloatBtn>
 
-      {/* Book Appointment Button */}
-      <motion.a
+      <FloatBtn
         href="#booking"
-        initial={{ scale: 0 }}
-        animate={{ scale: 1 }}
-        transition={{ delay: 0.2 }}
-        whileHover={{ scale: 1.1 }}
-        whileTap={{ scale: 0.9 }}
-        transition={{ type: "spring", stiffness: 400, damping: 17 }}
-        className="w-10 h-10 md:w-14 md:h-14 bg-accent text-primary rounded-full flex items-center justify-center shadow-lg border-2 border-white/20 relative group"
-        aria-label="Book Appointment"
+        ariaLabel="Book Appointment"
+        bgClass="bg-accent"
+        delay={0.2}
+        tooltip="Book Appointment"
       >
         <CalendarClock size={22} className="md:w-6 md:h-6" />
-        <span className="hidden lg:block absolute right-full mr-4 bg-gray-900 text-white text-sm font-medium px-3 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none shadow-xl border border-white/10">
-          Book Appointment
-        </span>
-      </motion.a>
+      </FloatBtn>
     </div>
   );
 };

@@ -1,37 +1,38 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Leaf, Activity, Droplet, Wind, HeartPulse, Pill } from 'lucide-react';
+import useTouchHover from '../hooks/useTouchHover';
 
 const services = [
   {
     title: 'Ayurvedic Treatments',
     description: 'Traditional healing methods focusing on balancing the body\'s doshas for holistic wellbeing.',
-    icon: <Leaf className="w-8 h-8 text-primary group-hover:text-white transition-colors" />,
+    icon: Leaf,
   },
   {
     title: 'Siddha Medicine',
     description: 'Ancient therapeutic practices native to Tamil Nadu, emphasizing natural cures and dietary adjustments.',
-    icon: <HeartPulse className="w-8 h-8 text-primary group-hover:text-white transition-colors" />,
+    icon: HeartPulse,
   },
   {
     title: 'Pain Management Therapies',
     description: 'Specialized natural therapies to alleviate chronic joint, muscle, and nerve pain.',
-    icon: <Activity className="w-8 h-8 text-primary group-hover:text-white transition-colors" />,
+    icon: Activity,
   },
   {
     title: 'Detox & Rejuvenation',
     description: 'Panchakarma and other cleansing therapies to remove toxins and restore vitality.',
-    icon: <Droplet className="w-8 h-8 text-primary group-hover:text-white transition-colors" />,
+    icon: Droplet,
   },
   {
     title: 'Stress & Lifestyle Disorders',
     description: 'Customized treatments for modern ailments like anxiety, insomnia, and metabolic issues.',
-    icon: <Wind className="w-8 h-8 text-primary group-hover:text-white transition-colors" />,
+    icon: Wind,
   },
   {
     title: 'Herbal Medicines',
     description: 'In-house formulated herbal remedies combining pure and authentic natural ingredients.',
-    icon: <Pill className="w-8 h-8 text-primary group-hover:text-white transition-colors" />,
+    icon: Pill,
   },
 ];
 
@@ -48,6 +49,68 @@ const staggerContainer = {
 const itemAnim = {
   hidden: { opacity: 0, y: 30 },
   show: { opacity: 1, y: 0, transition: { type: 'spring', stiffness: 100 } }
+};
+
+// Individual card with unified pointer-event hover
+const ServiceCard = ({ service }) => {
+  const { isHovered, hoverProps } = useTouchHover();
+  const IconComponent = service.icon;
+
+  return (
+    <motion.div
+      variants={itemAnim}
+      animate={isHovered ? { y: -10 } : { y: 0 }}
+      whileTap={{ scale: 0.98 }}
+      transition={{ type: 'spring', stiffness: 300, damping: 20 }}
+      {...hoverProps}
+      className="relative bg-white rounded-3xl p-8 shadow-sm border border-gray-100 overflow-hidden flex flex-col items-start cursor-pointer"
+      style={{ boxShadow: isHovered ? '0 25px 50px -12px rgba(0,0,0,0.25)' : undefined }}
+    >
+      {/* Background fill on hover */}
+      <div
+        className="absolute inset-0 bg-primary transition-transform duration-500 ease-in-out z-0"
+        style={{ transform: isHovered ? 'translateY(0%)' : 'translateY(100%)' }}
+      />
+
+      <div
+        className="w-16 h-16 rounded-2xl flex items-center justify-center mb-6 relative z-10 transition-colors duration-300"
+        style={{ backgroundColor: isHovered ? 'rgba(255,255,255,0.2)' : 'var(--color-secondary, #f0f9f6)' }}
+      >
+        <IconComponent
+          className="w-8 h-8 transition-colors duration-300"
+          style={{ color: isHovered ? '#fff' : 'var(--color-primary, #1F5D4E)' }}
+        />
+      </div>
+
+      <h3
+        className="text-xl font-heading font-bold mb-3 relative z-10 transition-colors duration-300"
+        style={{ color: isHovered ? '#fff' : 'var(--color-text, #1a2e2b)' }}
+      >
+        {service.title}
+      </h3>
+
+      <p
+        className="leading-relaxed relative z-10 transition-colors duration-300 flex-grow"
+        style={{ color: isHovered ? 'rgba(255,255,255,0.8)' : '#4b5563' }}
+      >
+        {service.description}
+      </p>
+
+      <div
+        className="mt-8 flex items-center font-semibold text-sm relative z-10 transition-all duration-300"
+        style={{
+          color: isHovered ? 'var(--color-accent, #C9A84C)' : 'var(--color-primary, #1F5D4E)',
+          opacity: isHovered ? 1 : 0,
+          transform: isHovered ? 'translateY(0)' : 'translateY(-8px)',
+        }}
+      >
+        Learn More
+        <svg className="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+        </svg>
+      </div>
+    </motion.div>
+  );
 };
 
 const Services = () => {
@@ -76,33 +139,7 @@ const Services = () => {
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
         >
           {services.map((service, index) => (
-            <motion.div
-              key={index}
-              variants={itemAnim}
-              whileHover={{ y: -10 }}
-              whileTap={{ scale: 0.98 }}
-              className="group bg-white rounded-3xl p-8 shadow-sm hover:shadow-2xl transition-all duration-300 border border-gray-100 relative overflow-hidden flex flex-col items-start cursor-pointer"
-            >
-              {/* Background fill on hover (Desktop only) */}
-              <div className="absolute inset-0 bg-primary translate-y-[100%] lg:group-hover:translate-y-0 transition-transform duration-500 ease-in-out z-0"></div>
-
-              <div className="w-16 h-16 bg-secondary rounded-2xl flex items-center justify-center mb-6 relative z-10 lg:group-hover:bg-white/20 transition-colors duration-300">
-                {service.icon}
-              </div>
-
-              <h3 className="text-xl font-heading font-bold text-text-color mb-3 relative z-10 lg:group-hover:text-white transition-colors duration-300">
-                {service.title}
-              </h3>
-
-              <p className="text-gray-600 leading-relaxed relative z-10 lg:group-hover:text-white/80 transition-colors duration-300 flex-grow">
-                {service.description}
-              </p>
-
-              <div className="mt-8 flex items-center text-primary font-semibold text-sm lg:group-hover:text-accent transition-colors duration-300 relative z-10 lg:opacity-0 lg:group-hover:opacity-100 lg:-translate-y-2 lg:group-hover:translate-y-0 text-left">
-                Learn More
-                <svg className="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
-              </div>
-            </motion.div>
+            <ServiceCard key={index} service={service} />
           ))}
         </motion.div>
       </div>
