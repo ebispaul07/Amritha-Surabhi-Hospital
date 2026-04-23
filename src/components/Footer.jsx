@@ -20,9 +20,9 @@ const Footer = () => {
             </p>
             <div className="flex gap-4">
               {[
-                { icon: <FaFacebook size={18} />, href: '#' },
-                { icon: <FaInstagram size={18} />, href: '#' },
-                { icon: <FaTwitter size={18} />, href: '#' }
+                { icon: <FaFacebook size={18} />, href: 'https://www.facebook.com/amrithasurabhi/' },
+                { icon: <FaInstagram size={18} />, href: 'https://www.instagram.com/amrithasurabhihospital/' },
+                { icon: <FaTwitter size={18} />, href: 'https://x.com/AmrithaSiddha' }
               ].map((social, idx) => (
                 <motion.a 
                   key={idx}
