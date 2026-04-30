@@ -1,6 +1,7 @@
 import React from 'react';
 import { Phone, MessageCircle, CalendarClock } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { useNavigate } from 'react-router-dom';
 import useTouchHover from '../hooks/useTouchHover';
 
 const springTransition = { type: 'spring', stiffness: 400, damping: 17 };
@@ -36,6 +37,24 @@ const FloatBtn = ({ href, target, rel, ariaLabel, bgClass, delay, children, tool
 };
 
 const FloatingActions = () => {
+  const navigate = useNavigate();
+
+  const goToBooking = () => {
+    const go = () => {
+      const el = document.getElementById('booking');
+      if (el) {
+        const top = el.getBoundingClientRect().top + window.scrollY - 72;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    };
+    if (window.location.pathname !== '/') {
+      navigate('/');
+      setTimeout(go, 400);
+    } else {
+      go();
+    }
+  };
+
   return (
     <div className="fixed bottom-6 right-6 z-50 flex flex-col gap-3">
       <FloatBtn
@@ -60,15 +79,19 @@ const FloatingActions = () => {
         <MessageCircle size={22} className="md:w-6 md:h-6" />
       </FloatBtn>
 
-      <FloatBtn
-        href="#booking"
-        ariaLabel="Book Appointment"
-        bgClass="bg-accent"
-        delay={0.2}
-        tooltip="Book Appointment"
+      {/* Book button — uses button so it works cross-page */}
+      <motion.button
+        onClick={goToBooking}
+        initial={{ scale: 0 }}
+        animate={{ scale: 1 }}
+        whileHover={{ scale: 1.1 }}
+        whileTap={{ scale: 0.9 }}
+        transition={{ type: 'spring', stiffness: 400, damping: 17, delay: 0.2 }}
+        className="w-10 h-10 md:w-14 md:h-14 bg-accent text-white rounded-full flex items-center justify-center shadow-lg border-2 border-white/20 relative"
+        aria-label="Book Appointment"
       >
         <CalendarClock size={22} className="md:w-6 md:h-6" />
-      </FloatBtn>
+      </motion.button>
     </div>
   );
 };

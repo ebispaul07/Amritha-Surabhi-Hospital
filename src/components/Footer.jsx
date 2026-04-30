@@ -1,9 +1,27 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { useNavigate } from 'react-router-dom';
 import { MapPin, Phone, Mail, Clock } from 'lucide-react';
 import { FaFacebook, FaInstagram, FaTwitter } from 'react-icons/fa';
 
 const Footer = () => {
+  const navigate = useNavigate();
+
+  const scrollToSection = (id) => {
+    const go = () => {
+      const el = document.getElementById(id);
+      if (el) {
+        const top = el.getBoundingClientRect().top + window.scrollY - 72;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    };
+    if (window.location.pathname !== '/') {
+      navigate('/');
+      setTimeout(go, 400);
+    } else {
+      go();
+    }
+  };
   return (
     <footer className="bg-primary text-secondary pt-20 pb-8 border-t-[8px] border-accent">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -41,11 +59,13 @@ const Footer = () => {
           <div className="lg:pl-8">
             <h3 className="font-heading font-bold text-lg mb-6 text-accent uppercase tracking-widest">Quick Links</h3>
             <ul className="space-y-4 font-light text-sm">
-              <li><a href="#home" className="hover:text-white transition-colors flex items-center gap-2"><span className="text-accent/50 text-xs">▹</span> Home</a></li>
-              <li><a href="#about" className="hover:text-white transition-colors flex items-center gap-2"><span className="text-accent/50 text-xs">▹</span> About Us</a></li>
-              <li><a href="#services" className="hover:text-white transition-colors flex items-center gap-2"><span className="text-accent/50 text-xs">▹</span> Treatments</a></li>
-              <li><a href="#testimonials" className="hover:text-white transition-colors flex items-center gap-2"><span className="text-accent/50 text-xs">▹</span> Patient Reviews</a></li>
-              <li><a href="#gallery" className="hover:text-white transition-colors flex items-center gap-2"><span className="text-accent/50 text-xs">▹</span> Gallery</a></li>
+              {[['home','Home'],['about','About Us'],['services','Treatments'],['testimonials','Patient Reviews'],['gallery','Gallery']].map(([id, label]) => (
+                <li key={id}>
+                  <button onClick={() => scrollToSection(id)} className="hover:text-white transition-colors flex items-center gap-2 text-left">
+                    <span className="text-accent/50 text-xs">▹</span> {label}
+                  </button>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -74,14 +94,14 @@ const Footer = () => {
             <Clock className="w-12 h-12 text-accent mb-4" />
             <h3 className="font-heading font-bold text-2xl text-white mb-2">24/7 Care</h3>
             <p className="text-sm text-secondary/70 font-light mb-6">Our doctors are always available to handle your health emergencies.</p>
-            <motion.a 
-              href="#booking" 
+            <motion.button 
+              onClick={() => scrollToSection('booking')}
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               className="w-full bg-accent text-primary py-3 rounded-lg font-bold text-sm uppercase tracking-wider hover:bg-white transition-colors shadow-lg shadow-accent/20 flex items-center justify-center"
             >
               Book Now
-            </motion.a>
+            </motion.button>
           </div>
 
         </div>
