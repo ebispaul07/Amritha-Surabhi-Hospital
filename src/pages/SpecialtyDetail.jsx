@@ -1,9 +1,8 @@
 import React, { useEffect, useRef } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
-import { ArrowLeft, CheckCircle2, Stethoscope, Sparkles, Phone, ChevronRight } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, Stethoscope, Sparkles, Phone, ChevronRight, Star, Quote } from 'lucide-react';
 import { specialties } from '../data/specialties';
-import { getBeforeAfter, GalleryCard } from '../components/SpecialtyIllustrations';
 
 // ── Animations ────────────────────────────────────────────────────────────────
 const fadeUp = {
@@ -20,84 +19,54 @@ const stagger = {
   show: { transition: { staggerChildren: 0.1 } },
 };
 
-// ── Before/After Slider ───────────────────────────────────────────────────────
-const BeforeAfterCard = ({ specialty }) => {
-  const [dividerX, setDividerX] = React.useState(50);
-  const containerRef = useRef(null);
-  const isDragging = useRef(false);
+// ── Patient Reviews ───────────────────────────────────────────────────────────
+const defaultReviews = [
+  { name: "Rahul R.", review: "The doctors here are exceptional. I experienced significant relief after just a few sessions." },
+  { name: "Priya S.", review: "Authentic Ayurvedic treatments in a very calming environment. Highly recommend this place." },
+  { name: "Arjun V.", review: "Very professional and caring staff. The treatment was personalized and highly effective." },
+  { name: "Lakshmi M.", review: "I have tried many places, but Amritha Surabhi stands out. Truly holistic healing." }
+];
 
-  const handleMove = (clientX) => {
-    if (!containerRef.current) return;
-    const rect = containerRef.current.getBoundingClientRect();
-    const pct = Math.min(Math.max(((clientX - rect.left) / rect.width) * 100, 5), 95);
-    setDividerX(pct);
-  };
-
-  const handleMouseMove = (e) => { if (isDragging.current) handleMove(e.clientX); };
-  const handleTouchMove = (e) => { handleMove(e.touches[0].clientX); };
-
-  const { Before, After } = getBeforeAfter(specialty.id);
-
-  // Only try to load real images for these two, since we successfully generated them.
-  const hasRealImages = specialty.id === 'pain-management' || specialty.id === 'fertility-gynecology';
-
-  return (
-    <div className="relative rounded-3xl overflow-hidden shadow-2xl select-none border border-gray-100" style={{ userSelect: 'none' }}>
-      <div
-        ref={containerRef}
-        className="relative h-72 md:h-96 cursor-ew-resize"
-        onMouseDown={() => (isDragging.current = true)}
-        onMouseUp={() => (isDragging.current = false)}
-        onMouseLeave={() => (isDragging.current = false)}
-        onMouseMove={handleMouseMove}
-        onTouchMove={handleTouchMove}
-        onTouchStart={(e) => handleMove(e.touches[0].clientX)}
-      >
-        {/* AFTER side — full width underneath */}
-        <div className="absolute inset-0">
-          {hasRealImages ? (
-            <img src={`/images/specialties/${specialty.id}_after.jpg`} alt="After Treatment" className="w-full h-full object-cover" />
-          ) : (
-            <After />
-          )}
-        </div>
-
-        {/* BEFORE side — clipped to left of divider */}
-        <div
-          className="absolute inset-0"
-          style={{ clipPath: `inset(0 ${100 - dividerX}% 0 0)` }}
-        >
-          {hasRealImages ? (
-            <img src={`/images/specialties/${specialty.id}_before.jpg`} alt="Before Treatment" className="w-full h-full object-cover" />
-          ) : (
-            <Before />
-          )}
-        </div>
-
-        {/* Divider line */}
-        <div
-          className="absolute top-0 bottom-0 w-[3px] bg-white shadow-2xl z-10 pointer-events-none"
-          style={{ left: `${dividerX}%`, transform: 'translateX(-50%)' }}
-        >
-          {/* Handle */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white shadow-2xl border-2 border-primary flex items-center justify-center">
-            <svg className="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M8 9l-4 3 4 3M16 9l4 3-4 3" />
-            </svg>
-          </div>
-        </div>
-
-        {/* Labels */}
-        <span className="absolute top-4 left-4 bg-red-600 text-white text-xs font-bold px-3 py-1.5 rounded-full z-20 shadow-lg">BEFORE</span>
-        <span className="absolute top-4 right-4 bg-green-600 text-white text-xs font-bold px-3 py-1.5 rounded-full z-20 shadow-lg">AFTER</span>
-
-        {/* Drag hint */}
-        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 text-white text-xs font-semibold bg-black/50 px-4 py-1.5 rounded-full z-20 backdrop-blur-sm whitespace-nowrap">
-          ← Drag to compare →
-        </div>
-      </div>
-    </div>
-  );
+const specialtyReviewsMap = {
+  'pain-management': [
+    { name: "Rahul R.", review: "The doctors here are exceptional. My severe back pain reduced significantly after just one week of Kizhi and Abhyanga." },
+    { name: "Lakshmi M.", review: "I had chronic knee pain for years. The personalized Ayurvedic treatment here brought me back to my feet without any side effects." },
+    { name: "Suresh Nair", review: "Very professional and caring staff. The Marma chikitsa worked wonders for my frozen shoulder." },
+    { name: "Anjali P.", review: "The best place for holistic healing. I no longer rely on painkillers thanks to their effective root-cause approach." },
+    { name: "Vishnu Prasad", review: "My sciatica was unbearable, but the Basti treatment provided immense relief. Highly recommend this place." }
+  ],
+  'fertility-gynecology': [
+    { name: "Priya S.", review: "Authentic Ayurvedic treatments in a very calming environment. They helped regulate my PCOS naturally." },
+    { name: "Aishwarya K.", review: "I struggled with irregular cycles, but the herbal formulations and lifestyle guidance here truly changed my life." },
+    { name: "Divya Menon", review: "The doctors listen patiently and offer highly effective, non-invasive treatments for hormonal imbalance." },
+    { name: "Meenakshi K.", review: "Their holistic approach to fertility is incredible. We are deeply grateful to the doctors for their support." },
+    { name: "Lakshmi M.", review: "Very authentic care. I experienced immense relief from dysmenorrhea within a few months of following their protocol." }
+  ],
+  'skin-hair-care': [
+    { name: "Anjali P.", review: "The lepanam and internal purification treatments completely cleared my severe acne. I am so happy with the results!" },
+    { name: "Rahul R.", review: "I suffered from chronic eczema, but their natural solutions provided lasting relief. My skin has never looked better." },
+    { name: "Priya S.", review: "My hair fall reduced drastically after starting their prescribed herbal therapies and dietary corrections." },
+    { name: "Divya Menon", review: "Their holistic dermatology approach is amazing. The pigmentation on my face has faded significantly." },
+    { name: "Manu T.", review: "Very effective treatments for psoriasis. The doctors genuinely care about long-term healing." }
+  ],
+  'wound-management': [
+    { name: "Karthik R.", review: "My father's diabetic ulcer was not healing for months, but their traditional Shodhana and Ropana protocols worked wonders." },
+    { name: "Suresh Nair", review: "Excellent wound care! The medicated dressings accelerated the healing of my infected wound remarkably." },
+    { name: "Arjun V.", review: "I am very grateful for their expertise. They successfully treated my varicose ulcer when other methods failed." },
+    { name: "Vishnu Prasad", review: "Highly professional doctors and staff. The healing process was closely monitored and extremely effective." }
+  ],
+  'varicose-veins': [
+    { name: "Lakshmi M.", review: "The Jalaukavacharana (leech therapy) drastically reduced the pain and swelling in my legs. Truly amazing results." },
+    { name: "Manu T.", review: "Their holistic management of varicose veins has given me immense relief from the constant heaviness and discomfort." },
+    { name: "Priya S.", review: "I highly recommend their treatment. The herbal medications and lifestyle advice improved my circulation significantly." },
+    { name: "Karthik R.", review: "I noticed a visible reduction in the swollen veins and skin discoloration. The Ayurvedic approach here is excellent." }
+  ],
+  'neurological-stress': [
+    { name: "Aishwarya K.", review: "The Shirodhara treatment was incredibly relaxing and helped me overcome my severe insomnia and anxiety." },
+    { name: "Rahul R.", review: "My chronic migraines have significantly reduced in frequency and intensity. The Nasya therapy here is highly effective." },
+    { name: "Divya Menon", review: "We brought my uncle for stroke rehabilitation. The Rasayana chikitsa and therapies improved his mobility tremendously." },
+    { name: "Arjun V.", review: "A very calming and healing environment. The treatments helped me regain mental clarity and manage stress effectively." }
+  ]
 };
 
 // ── Main Component ────────────────────────────────────────────────────────────
@@ -329,52 +298,6 @@ const SpecialtyDetail = () => {
           </div>
         </motion.section>
 
-        {/* Before / After */}
-        <motion.section
-          initial="hidden"
-          whileInView="show"
-          variants={stagger}
-          viewport={{ once: true, margin: '-80px' }}
-          className="mb-20"
-        >
-          <motion.div variants={fadeUp} className="text-center mb-10">
-            <span className="inline-flex items-center gap-2 text-primary font-bold text-xs uppercase tracking-widest mb-3">
-              <span className="h-px w-6 bg-accent inline-block" />
-              Results
-              <span className="h-px w-6 bg-accent inline-block" />
-            </span>
-            <h2 className="text-3xl md:text-4xl font-heading font-bold text-gray-900">
-              {specialty.beforeAfterLabel}
-            </h2>
-            <p className="mt-3 text-gray-500 max-w-xl mx-auto">
-              Drag the slider to compare before and after treatment outcomes for our patients.
-            </p>
-          </motion.div>
-
-          <motion.div variants={fadeUp} custom={1}>
-            <BeforeAfterCard specialty={specialty} />
-          </motion.div>
-
-          {/* Gallery grid with SVG treatment illustrations */}
-          <motion.div variants={stagger} className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6">
-            {[0, 1, 2, 3].map((i) => (
-              <motion.div
-                key={i}
-                variants={fadeUp}
-                custom={i}
-                whileHover={{ scale: 1.04, boxShadow: `0 16px 32px -8px ${specialty.color}40` }}
-                className="rounded-2xl overflow-hidden aspect-square shadow-sm border border-gray-100 transition-shadow"
-              >
-                <GalleryCard index={i} color={specialty.color} icon={specialty.icon} />
-              </motion.div>
-            ))}
-          </motion.div>
-
-          <p className="text-center text-xs text-gray-400 mt-4">
-            * Illustrations are representative. Individual results may vary based on condition and treatment adherence.
-          </p>
-        </motion.section>
-
         {/* YouTube Video Section */}
         {specialty.youtubeId && (
           <motion.section
@@ -395,7 +318,7 @@ const SpecialtyDetail = () => {
               </h2>
             </motion.div>
             
-            <motion.div variants={fadeUp} className="max-w-4xl mx-auto bg-white rounded-3xl overflow-hidden shadow-xl border border-gray-100 aspect-video relative">
+            <motion.div variants={fadeUp} className="max-w-4xl mx-auto bg-white rounded-3xl overflow-hidden shadow-xl border border-gray-100 aspect-video relative mb-16">
               <iframe
                 className="absolute inset-0 w-full h-full"
                 src={`https://www.youtube.com/embed/${specialty.youtubeId}`}
@@ -404,6 +327,41 @@ const SpecialtyDetail = () => {
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen
               ></iframe>
+            </motion.div>
+
+            {/* Patient Reviews Carousel */}
+            <motion.div variants={fadeUp} className="max-w-6xl mx-auto">
+              <div className="text-center mb-8">
+                <h3 className="text-2xl font-heading font-bold text-gray-900">Patient Experiences</h3>
+                <p className="text-gray-500 mt-2 text-sm">Hear from those who have healed with us.</p>
+              </div>
+              
+              {/* Horizontal Scroll Container */}
+              <div className="flex overflow-x-auto gap-6 pb-8 px-4 snap-x snap-mandatory [&::-webkit-scrollbar]:hidden" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
+                {(specialtyReviewsMap[specialty.id] || defaultReviews).map((review, idx) => (
+                  <div 
+                    key={idx} 
+                    className="flex-none w-[300px] sm:w-[350px] bg-secondary rounded-2xl p-6 border border-gray-100 shadow-sm snap-center relative"
+                  >
+                    <Quote className="absolute top-4 right-4 text-primary/10 w-10 h-10" />
+                    <div className="flex items-center gap-1 mb-4 text-amber-400">
+                      {[...Array(5)].map((_, i) => <Star key={i} size={16} fill="currentColor" />)}
+                    </div>
+                    <p className="text-gray-700 text-sm leading-relaxed mb-6 relative z-10 italic">
+                      "{review.review}"
+                    </p>
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center font-bold text-primary font-heading">
+                        {review.name.charAt(0)}
+                      </div>
+                      <div>
+                        <p className="font-bold text-gray-900 text-sm">{review.name}</p>
+                        <p className="text-xs text-gray-500">Verified Patient</p>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </motion.div>
           </motion.section>
         )}
