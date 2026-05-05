@@ -141,12 +141,12 @@ const SpecialtyDetail = () => {
         </div>
 
         {/* Breadcrumb */}
-        <div className="absolute top-6 left-1/2 -translate-x-1/2 hidden md:flex items-center gap-2 text-white/70 text-xs font-medium z-10">
-          <Link to="/" className="hover:text-white transition-colors">Home</Link>
+        <div className="absolute top-6 left-1/2 -translate-x-1/2 hidden md:flex items-center gap-2 text-white/70 text-xs font-medium z-50">
+          <Link to="/" className="hover:text-white transition-colors cursor-pointer py-2">Home</Link>
           <ChevronRight size={12} />
-          <span className="hover:text-white transition-colors cursor-pointer" onClick={() => { navigate('/'); setTimeout(() => { document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' }); }, 300); }}>Services</span>
+          <span className="hover:text-white transition-colors cursor-pointer py-2" onClick={() => { navigate('/'); setTimeout(() => { document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' }); }, 300); }}>Services</span>
           <ChevronRight size={12} />
-          <span className="text-white">{specialty.title}</span>
+          <span className="text-white cursor-pointer py-2 hover:text-white/90 transition-colors" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>{specialty.title}</span>
         </div>
 
         {/* Hero content */}
