@@ -29,7 +29,7 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
           
           {/* Brand Info */}
-          <div className="lg:col-span-1 border-r border-white/10 pr-8 hidden lg:block">
+          <div className="lg:col-span-1 lg:border-r border-white/10 pr-0 lg:pr-8 mb-8 lg:mb-0">
             <h2 className="font-heading text-2xl font-bold text-white mb-4">
               Amritha Surabhi
             </h2>

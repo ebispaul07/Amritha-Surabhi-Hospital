@@ -13,10 +13,11 @@ const Hero = () => {
       <div
         className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat"
         style={{
-          backgroundImage: `url('https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=1920&q=100')`,
+          backgroundImage: `url('/hero-bg.jpg.png')`,
         }}
       >
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/95 via-primary/80 to-primary/50"></div>
+        <div className="absolute inset-0 bg-black/30"></div>
+        <div className="absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/20 to-transparent"></div>
       </div>
 
       {/* Content */}
@@ -28,18 +29,40 @@ const Hero = () => {
           className="w-full max-w-4xl"
         >
           {/* Eyebrow Tag */}
-          <span className="inline-block py-1.5 px-4 rounded-full bg-accent/20 text-accent border border-accent/40 text-[10px] sm:text-xs font-bold tracking-[0.2em] mb-5 uppercase backdrop-blur-sm">
+          <span className="inline-block py-1.5 px-4 rounded-full bg-accent/20 text-accent border border-accent/40 text-[10px] sm:text-xs font-bold tracking-[0.2em] mb-3 uppercase backdrop-blur-sm">
             Healing that feels like home
           </span>
 
           {/* Heading */}
-          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-heading font-bold text-white mb-5 sm:mb-7 leading-[1.1]"
-            style={{ textShadow: '0 2px 15px rgba(0,0,0,0.4)' }}
-          >
-            Natural Healing <br />
-            <span className="text-accent" style={{ textShadow: '0 2px 10px rgba(0,0,0,0.2)' }}>
-              Rooted in Tradition
-            </span>
+          <h1 className="flex flex-col md:flex-row items-center justify-center md:gap-5 mb-5 sm:mb-8 leading-[1.05]">
+            <motion.span
+              initial={{ opacity: 0, y: 30, filter: 'blur(10px)' }}
+              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+              transition={{ duration: 1.2, delay: 0.1, ease: [0.25, 0.4, 0.25, 1] }}
+              className="text-6xl sm:text-7xl md:text-7xl lg:text-8xl xl:text-9xl font-heading font-black text-white drop-shadow-2xl"
+              style={{ textShadow: '0 10px 30px rgba(0,0,0,0.3)' }}
+            >
+              Amritha
+            </motion.span>
+            <motion.span
+              initial={{ opacity: 0, y: 30, filter: 'blur(10px)' }}
+              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+              transition={{ duration: 1.2, delay: 0.3, ease: [0.25, 0.4, 0.25, 1] }}
+              className="text-6xl sm:text-7xl md:text-7xl lg:text-8xl xl:text-9xl font-heading font-black text-accent relative mt-[-0.15em] md:mt-0 z-10"
+              style={{
+                textShadow: '0 10px 40px rgba(0,0,0,0.4)',
+                WebkitTextStroke: '1px rgba(255,255,255,0.1)'
+              }}
+            >
+              Surabhi
+              <motion.div
+                initial={{ scaleX: 0, opacity: 0 }}
+                animate={{ scaleX: 1, opacity: 1 }}
+                transition={{ duration: 1.5, delay: 1, ease: "circOut" }}
+                className="absolute -bottom-2 sm:-bottom-4 left-[5%] right-[5%] h-[3px] sm:h-[5px] bg-gradient-to-r from-transparent via-accent to-transparent rounded-full origin-center"
+                style={{ boxShadow: '0 0 25px rgba(201, 169, 110, 0.7)' }}
+              />
+            </motion.span>
           </h1>
 
           {/* Subheading */}
