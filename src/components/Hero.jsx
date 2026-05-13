@@ -6,8 +6,7 @@ const Hero = () => {
   return (
     <section
       id="home"
-      className="relative w-full min-h-screen flex flex-col items-center justify-center overflow-hidden"
-      style={{ paddingTop: '5rem', paddingBottom: '2rem' }}
+      className="relative w-full min-h-[100svh] flex flex-col items-center justify-center overflow-hidden pt-20 sm:pt-24 pb-4 sm:pb-8"
     >
       {/* Background Image with Overlay */}
       <div
@@ -26,15 +25,15 @@ const Hero = () => {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
-          className="w-full max-w-4xl"
+          className="w-full max-w-4xl mt-4 sm:mt-2 md:mt-0"
         >
           {/* Eyebrow Tag */}
-          <span className="inline-block py-1.5 px-4 rounded-full bg-accent/20 text-accent border border-accent/40 text-[10px] sm:text-xs font-bold tracking-[0.2em] mb-3 uppercase backdrop-blur-sm">
+          <span className="inline-block py-1 px-3 sm:py-1.5 sm:px-4 rounded-full bg-accent/20 text-accent border border-accent/40 text-[8px] sm:text-[10px] md:text-xs font-bold tracking-[0.2em] mb-4 sm:mb-6 md:mb-8 uppercase backdrop-blur-sm shadow-sm relative top-1">
             Healing that feels like home
           </span>
 
           {/* Heading */}
-          <h1 className="flex flex-col md:flex-row items-center justify-center md:gap-5 mb-5 sm:mb-8 leading-[1.05]">
+          <h1 className="flex flex-col md:flex-row items-center justify-center md:gap-5 mb-6 sm:mb-8 md:mb-10 leading-[1.05]">
             <motion.span
               initial={{ opacity: 0, y: 30, filter: 'blur(10px)' }}
               animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
@@ -65,8 +64,45 @@ const Hero = () => {
             </motion.span>
           </h1>
 
+          {/* Hospital Type Subtitle */}
+          <motion.div
+            initial="hidden"
+            animate="visible"
+            variants={{
+              hidden: { opacity: 0 },
+              visible: {
+                opacity: 1,
+                transition: {
+                  staggerChildren: 0.15,
+                  delayChildren: 0.8,
+                }
+              }
+            }}
+            className="text-[10px] sm:text-sm md:text-xl lg:text-3xl font-heading mb-4 sm:mb-6 tracking-[0.1em] sm:tracking-[0.2em] flex flex-wrap justify-center items-center gap-x-1.5 sm:gap-x-4 uppercase z-10 relative px-2"
+          >
+            {[
+              { text: "Ayurvedha", style: "text-white font-light" },
+              { text: "&", style: "text-accent font-light" },
+              { text: "Siddha", style: "text-white font-light" },
+              { text: "Hospital", style: "text-white font-medium" }
+            ].map((word, i) => (
+              <motion.span
+                key={i}
+                variants={{
+                  hidden: { opacity: 0, y: 20, filter: 'blur(8px)' },
+                  visible: { opacity: 1, y: 0, filter: 'blur(0px)', transition: { duration: 1, ease: "easeOut" } }
+                }}
+                className={`drop-shadow-lg ${word.style} cursor-default`}
+                whileHover={{ scale: 1.05, textShadow: "0px 0px 12px rgba(255,255,255,0.4)" }}
+                transition={{ duration: 0.2 }}
+              >
+                {word.text}
+              </motion.span>
+            ))}
+          </motion.div>
+
           {/* Subheading */}
-          <p className="text-sm sm:text-base md:text-lg lg:text-xl text-white/85 mb-8 sm:mb-10 max-w-2xl mx-auto font-light leading-relaxed px-2">
+          <p className="text-xs sm:text-sm md:text-base lg:text-lg text-white/85 mb-6 sm:mb-8 max-w-2xl mx-auto font-light leading-relaxed px-2">
             Experience authentic Ayurveda &amp; Siddha treatments with compassionate care and 24/7 support at our peaceful healing sanctuary.
           </p>
 
@@ -100,7 +136,7 @@ const Hero = () => {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.35 }}
-          className="w-full max-w-3xl px-4 mt-10 sm:mt-14 lg:mt-16 grid grid-cols-3 gap-3 sm:gap-5"
+          className="w-full max-w-3xl px-4 mt-6 sm:mt-10 lg:mt-12 grid grid-cols-3 gap-2 sm:gap-4 lg:gap-5"
         >
           {[
             { label: '4.6 ⭐', sub: 'Highly Rated' },

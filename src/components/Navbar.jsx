@@ -55,12 +55,9 @@ const Navbar = () => {
             <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center border-2 border-primary flex-shrink-0">
               <span className="text-primary font-heading font-bold text-xl">A</span>
             </div>
-            <div className="hidden sm:block">
-              <h1 className="font-heading text-lg md:text-xl lg:text-2xl font-black text-primary leading-none tracking-tight">Amritha Surabhi</h1>
-              <p className="text-[10px] md:text-xs text-accent font-bold tracking-widest uppercase mt-0.5">Ayurvedha &amp; Siddha Hospital</p>
-            </div>
-            <div className="sm:hidden">
-              <h1 className="font-heading text-base font-black text-primary leading-none">Amritha Surabhi</h1>
+            <div className="flex flex-col justify-center">
+              <h1 className="font-heading text-base sm:text-lg md:text-xl lg:text-2xl font-black text-primary leading-none tracking-tight">Amritha Surabhi</h1>
+              <p className="text-[8px] sm:text-[10px] md:text-xs text-accent font-bold tracking-widest uppercase mt-0.5">Ayurvedha &amp; Siddha Hospital</p>
             </div>
           </motion.div>
 
