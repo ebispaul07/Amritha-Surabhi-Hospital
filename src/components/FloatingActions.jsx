@@ -63,6 +63,7 @@ const FloatingActions = () => {
 
   const socialLinks = [
     { name: 'WhatsApp', icon: <FaWhatsapp size={20} />, color: 'bg-[#25D366]', href: 'https://wa.me/919442707317' },
+    { name: 'WA Community', icon: <FaWhatsapp size={20} />, color: 'bg-[#128C7E]', href: 'https://chat.whatsapp.com/Go46peHh0ZsKvnetBZV7jh' },
     { name: 'Facebook', icon: <FaFacebook size={20} />, color: 'bg-[#1877F2]', href: 'https://www.facebook.com/amrithasurabhi/' },
     { name: 'Instagram', icon: <FaInstagram size={20} />, color: 'bg-[#E4405F]', href: 'https://www.instagram.com/amrithasurabhihospital/' },
     { name: 'Twitter (X)', icon: <FaTwitter size={20} />, color: 'bg-black', href: 'https://x.com/AmrithaSiddha' },
@@ -72,7 +73,7 @@ const FloatingActions = () => {
   return (
     <div className="fixed bottom-6 right-6 z-50 flex flex-col items-center gap-3">
       {/* Social Media Expandable Button */}
-      <div className="relative flex flex-col items-center justify-end">
+      <div className="relative flex flex-col items-center justify-center w-10 md:w-14 h-10 md:h-14">
         <AnimatePresence>
           {isSocialOpen && (
             <motion.div
@@ -80,7 +81,7 @@ const FloatingActions = () => {
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.3, ease: "easeOut" }}
-              className="overflow-hidden origin-bottom"
+              className="absolute bottom-full left-1/2 -translate-x-1/2 overflow-hidden origin-bottom"
             >
               <div className="flex flex-col items-center gap-2 mb-3 px-3 pt-3 pb-1">
                 {socialLinks.map((social, index) => (
